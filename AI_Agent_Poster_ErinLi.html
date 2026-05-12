@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Knowledge Agent – Erin Li</title>
+<style>
+  @page { size: A3 portrait; margin: 0; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  .poster {
+    width: 794px;
+    background: #ffffff;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: #0B1F3A;
+    color: white;
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(0,137,123,0.18);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: 80px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(0,137,123,0.10);
+  }
+  .header-tag {
+    display: inline-block;
+    background: #00897B;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: #4DD0C4; }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .header-meta {
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.80);
+  }
+  .meta-dot {
+    width: 6px; height: 6px;
+    background: #00897B;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── CONTEXT STRIP ─── */
+  .context-strip {
+    background: #E8F5F3;
+    border-left: 4px solid #00897B;
+    padding: 12px 36px;
+    font-size: 11.5px;
+    color: #1A3A34;
+    line-height: 1.6;
+  }
+  .context-strip strong { color: #00695C; }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #00897B;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e0e0e0;
+  }
+
+  /* ─── MAIN BODY ─── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .col-left {
+    padding: 20px 20px 20px 36px;
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .col-right {
+    padding: 20px 36px 20px 20px;
+  }
+
+  /* ─── PROBLEM CARDS ─── */
+  .problem-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .problem-card {
+    background: #FFF8F6;
+    border: 1px solid #F5CFC5;
+    border-radius: 6px;
+    padding: 9px 12px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .problem-icon {
+    width: 28px; height: 28px;
+    background: #FFEBE6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .problem-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #B33000;
+    margin-bottom: 2px;
+  }
+  .problem-desc {
+    font-size: 10px;
+    color: #6B4535;
+    line-height: 1.4;
+  }
+
+  /* ─── SOLUTION CARDS ─── */
+  .solution-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .solution-card {
+    background: #F0FBF9;
+    border: 1px solid #B2DFDB;
+    border-radius: 6px;
+    padding: 9px 12px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .solution-icon {
+    width: 28px; height: 28px;
+    background: #C8F0EB;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .solution-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #00574F;
+    margin-bottom: 2px;
+  }
+  .solution-desc {
+    font-size: 10px;
+    color: #2D5550;
+    line-height: 1.4;
+  }
+
+  /* ─── INSIGHT CALLOUT ─── */
+  .insight {
+    background: #0B1F3A;
+    color: white;
+    padding: 16px 36px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .insight-badge {
+    background: #00897B;
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .insight-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.55;
+  }
+  .insight-text strong { color: #4DD0C4; }
+
+  /* ─── FLOW + MEASUREMENT ─── */
+  .lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .flow-section {
+    padding: 18px 20px 18px 36px;
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .measure-section {
+    padding: 18px 36px 18px 20px;
+  }
+
+  /* Flow diagram */
+  .flow-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .flow-node {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 140px;
+    text-align: center;
+  }
+  .fn-user { background: #E8EAF6; color: #283593; border: 1px solid #9FA8DA; }
+  .fn-check { background: #FFF3E0; color: #BF360C; border: 1px solid #FFCC80; }
+  .fn-topic { background: #E0F2F1; color: #004D40; border: 1px solid #80CBC4; }
+  .fn-global { background: #F3E5F5; color: #4A148C; border: 1px solid #CE93D8; }
+  .fn-answer { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+  .fn-fallback { background: #FFEBEE; color: #B71C1C; border: 1px solid #FFCDD2; }
+
+  .flow-arrow {
+    font-size: 10px;
+    color: #999;
+    margin-left: 16px;
+    line-height: 1;
+  }
+  .flow-branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .flow-branch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .branch-label {
+    font-size: 9px;
+    color: #999;
+    font-style: italic;
+  }
+
+  /* Measurement states */
+  .states-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .state-card {
+    border-radius: 6px;
+    padding: 9px 10px;
+    border: 1px solid transparent;
+  }
+  .state-resolved { background: #E8F5E9; border-color: #A5D6A7; }
+  .state-escalated { background: #FFF3E0; border-color: #FFCC80; }
+  .state-abandoned { background: #FFEBEE; border-color: #FFCDD2; }
+  .state-unengaged { background: #F3F4F6; border-color: #D1D5DB; }
+
+  .state-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-bottom: 4px;
+  }
+  .dot-green { background: #4CAF50; }
+  .dot-orange { background: #FF9800; }
+  .dot-red { background: #F44336; }
+  .dot-gray { background: #9E9E9E; }
+
+  .state-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .st-resolved { color: #1B5E20; }
+  .st-escalated { color: #E65100; }
+  .st-abandoned { color: #B71C1C; }
+  .st-unengaged { color: #374151; }
+
+  .state-desc {
+    font-size: 9.5px;
+    color: #555;
+    line-height: 1.35;
+  }
+
+  /* ─── PRINCIPLES ─── */
+  .principles {
+    background: #F8FAFC;
+    border-top: 1px solid #f0f0f0;
+    padding: 16px 36px;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .principle-item {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .principle-num {
+    position: absolute;
+    top: -8px; left: 10px;
+    background: #00897B;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .principle-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #0B1F3A;
+    margin-top: 4px;
+    margin-bottom: 3px;
+  }
+  .principle-desc {
+    font-size: 9.5px;
+    color: #6B7280;
+    line-height: 1.4;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist-section {
+    padding: 14px 36px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 9.5px;
+    color: #374151;
+    line-height: 1.35;
+  }
+  .check-tick {
+    font-size: 10px;
+    color: #00897B;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.5px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: #0B1F3A;
+    padding: 14px 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-quote {
+    font-size: 10.5px;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .footer-quote span { color: #4DD0C4; font-style: normal; font-weight: 600; }
+  .footer-name {
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .footer-name strong { display: block; font-size: 13px; color: white; letter-spacing: -0.3px; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .poster {
+      width: 100%;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">Project Portfolio · AI Agent Design</div>
+    <h1>Building a Sustainable <span>AI Knowledge Agent</span></h1>
+    <div class="header-sub">Knowledge Architecture · Conversation Flow · Retrieval Optimisation · Measurement Framework</div>
+    <div class="header-meta">
+      <div class="meta-item"><div class="meta-dot"></div>Versuni (Philips Spin-off)</div>
+      <div class="meta-item"><div class="meta-dot"></div>Supply Chain Excellence Team</div>
+      <div class="meta-item"><div class="meta-dot"></div>Sep 2025 – Feb 2026</div>
+      <div class="meta-item"><div class="meta-dot"></div>Cross-European CoP · ~12 members</div>
+    </div>
+  </div>
+
+  <!-- CONTEXT STRIP -->
+  <div class="context-strip">
+    <strong>Situation:</strong> Inherited a partially-built internal AI agent with no handover documentation. Audited the existing system end-to-end, identified four structural failure points, redesigned the knowledge architecture and conversation flow, and documented all decisions for long-term maintainability.
+  </div>
+
+  <!-- PROBLEMS + SOLUTIONS -->
+  <div class="body-grid">
+    <div class="col-left">
+      <div class="section-label">Audit Findings · What Was Broken</div>
+      <div class="problem-list">
+        <div class="problem-card">
+          <div class="problem-icon">🔐</div>
+          <div>
+            <div class="problem-title">Broken Permission Architecture</div>
+            <div class="problem-desc">Power Automate flows bound to an intern account — triggered continuous errors after intern departure.</div>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📁</div>
+          <div>
+            <div class="problem-title">Knowledge Maintenance Nightmare</div>
+            <div class="problem-desc">Files converted to PDF and uploaded manually. Every document update required re-conversion and re-upload.</div>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔍</div>
+          <div>
+            <div class="problem-title">Poor Retrieval Performance</div>
+            <div class="problem-desc">Paragraph-length knowledge base descriptions degraded search latency and accuracy significantly.</div>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💬</div>
+          <div>
+            <div class="problem-title">No Conversation Closure</div>
+            <div class="problem-desc">No fallback topic for failed searches. No feedback loop — failures were completely invisible to the team.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="section-label">Design Decisions · What I Built</div>
+      <div class="solution-list">
+        <div class="solution-card">
+          <div class="solution-icon">⚙️</div>
+          <div>
+            <div class="solution-title">Service Account Governance</div>
+            <div class="solution-desc">Rebound all flows to a dedicated service account with proper permission governance. Eliminated error loops.</div>
+          </div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">🔗</div>
+          <div>
+            <div class="solution-title">SharePoint Live Link Strategy</div>
+            <div class="solution-desc">Replaced manual uploads with SharePoint live links. Source file updates now sync instantly — zero re-upload required.</div>
+          </div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">🎯</div>
+          <div>
+            <div class="solution-title">Concise KB Descriptions + Data Hygiene</div>
+            <div class="solution-desc">Redesigned all knowledge base descriptions to be keyword-focused. Enforced one-topic-per-file rule to prevent retrieval conflicts.</div>
+          </div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">✅</div>
+          <div>
+            <div class="solution-title">Closed-Loop Conversation Flow</div>
+            <div class="solution-desc">Built complete flow: trigger → generative answer → feedback collection → fallback with next-step guidance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHT -->
+  <div class="insight">
+    <div class="insight-badge">⚡ Key Insight</div>
+    <div class="insight-text">
+      The original agent was built to answer <strong>process questions</strong> — but user research revealed the team's biggest time sink was <strong>SAP price discrepancies</strong>, not process queries. The solution had been built for the wrong problem. This led me to propose <strong>two follow-on automations</strong>: automated order processing and SAP data integration.
+    </div>
+  </div>
+
+  <!-- FLOW + MEASUREMENT -->
+  <div class="lower-grid">
+    <div class="flow-section">
+      <div class="section-label">Conversation Flow Architecture</div>
+      <div class="flow-diagram">
+        <div class="flow-node fn-user">User Query</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node fn-check">Topic Triggered?</div>
+        <div class="flow-branch">
+          <div class="flow-branch-item">
+            <div class="branch-label">YES →</div>
+            <div class="flow-node fn-topic" style="min-width:0; width:100%;">Topic Logic<br><span style="font-size:9px; font-weight:400">(specified KB)</span></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node fn-answer" style="min-width:0; width:100%;">Answer</div>
+          </div>
+          <div class="flow-branch-item">
+            <div class="branch-label">NO →</div>
+            <div class="flow-node fn-global" style="min-width:0; width:100%;">Global Search</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node fn-fallback" style="min-width:0; width:100%;">Fallback + Guidance</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 10px; font-size: 9.5px; color: #6B7280; line-height: 1.5; background: #F8FAFC; border-radius: 4px; padding: 7px 10px; border: 1px solid #E5E7EB;">
+        <strong style="color:#00574F;">Optimisation signal:</strong> High global search rate → insufficient topic keyword coverage → refine keywords or create new topics.
+      </div>
+    </div>
+
+    <div class="measure-section">
+      <div class="section-label">Measurement · 4 Conversation States</div>
+      <div class="states-grid">
+        <div class="state-card state-resolved">
+          <div class="state-dot dot-green"></div>
+          <div class="state-title st-resolved">Resolved</div>
+          <div class="state-desc">User reached the end-conversation node. Only counts when fully closed.</div>
+        </div>
+        <div class="state-card state-escalated">
+          <div class="state-dot dot-orange"></div>
+          <div class="state-title st-escalated">Escalated</div>
+          <div class="state-desc">AI could not resolve the query. Handed off to a human agent.</div>
+        </div>
+        <div class="state-card state-abandoned">
+          <div class="state-dot dot-red"></div>
+          <div class="state-title st-abandoned">Abandoned</div>
+          <div class="state-desc">Neither resolved nor escalated. User left mid-conversation (often due to errors).</div>
+        </div>
+        <div class="state-card state-unengaged">
+          <div class="state-dot dot-gray"></div>
+          <div class="state-title st-unengaged">Unengaged</div>
+          <div class="state-desc">User opened the agent but sent no message. Awareness without adoption.</div>
+        </div>
+      </div>
+      <div style="margin-top: 10px; font-size: 9.5px; color: #6B7280; line-height: 1.5; background: #F8FAFC; border-radius: 4px; padding: 7px 10px; border: 1px solid #E5E7EB;">
+        <strong style="color:#00574F;">Design goal:</strong> Every conversation path must terminate at the end-conversation node — only then is data captured for analytics.
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN PRINCIPLES -->
+  <div class="principles">
+    <div class="section-label">Core Design Principles</div>
+    <div class="principles-grid">
+      <div class="principle-item">
+        <div class="principle-num">1</div>
+        <div class="principle-title">Minimal System Instructions</div>
+        <div class="principle-desc">Once generative responses are enabled, keep instructions lean. Define tone and edge conditions only — don't hard-code every scenario.</div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">2</div>
+        <div class="principle-title">Explicit, Unambiguous Copy</div>
+        <div class="principle-desc">Every conversation prompt must have a single interpretation. "Would you like to continue?" → ambiguous. "Is there anything else I can help you with?" → clear.</div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">3</div>
+        <div class="principle-title">Hallucination Expectation Management</div>
+        <div class="principle-desc">Surface disclaimers inline when answers may contain inaccuracies. Monitor escalation patterns as a hallucination signal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRE-LAUNCH CHECKLIST -->
+  <div class="checklist-section">
+    <div class="section-label">Pre-Launch Checklist</div>
+    <div class="checklist-grid">
+      <div class="check-item"><div class="check-tick">✓</div><div>Knowledge sources use SharePoint live links, not manual uploads</div></div>
+      <div class="check-item"><div class="check-tick">✓</div><div>KB descriptions are concise; no conflicting content within files</div></div>
+      <div class="check-item"><div class="check-tick">✓</div><div>Topic keywords are precise; each topic includes a next-step decision node</div></div>
+      <div class="check-item"><div class="check-tick">✓</div><div>All conversation paths lead to the end-conversation node (closed loop)</div></div>
+      <div class="check-item"><div class="check-tick">✓</div><div>Global search loading prompt and hallucination disclaimer configured</div></div>
+      <div class="check-item"><div class="check-tick">✓</div><div>Feedback Excel file has write permissions for all users; analytics active</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-quote">"A great agent is not just about answering questions — it's about a <span>maintainable architecture</span> and a <span>closed interaction loop</span>."</div>
+    <div class="footer-name">
+      <strong>Erin Li</strong>
+      Versuni · Sep 2025 – Feb 2026
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
